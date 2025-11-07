@@ -43,22 +43,21 @@ With **role-based access control (RBAC)**, administrators can perform privileged
 
 ## 🐳 Dockerized Components
 
-### 1. Keycloak
-### 2.PostgreSQL
+ 1. Keycloak
+ 2.PostgreSQL
 
 ---
-
 # 🔒 Authentication Flow
 
-## 1.A user logs in via Keycloak (Realm: Mycare_realm).
+1.A user logs in via Keycloak (Realm: Mycare_realm).
 
-## 2.Keycloak issues a JWT access token.
+2.Keycloak issues a JWT access token.
 
-## 3.The token is passed with each request to the Admin Portal Service.
+3.The token is passed with each request to the Admin Portal Service.
 
-## 4.Spring Security validates the token via the Keycloak public JWK endpoint.
+4.Spring Security validates the token via the Keycloak public JWK endpoint.
 
-## 5.Access is granted or denied based on roles (ADMIN, USER, etc.).
+5.Access is granted or denied based on roles (ADMIN, USER, etc.).
 
 ---
 ⭐ "Authorization is the heartbeat of secure systems — protect it like your data depends on it."
