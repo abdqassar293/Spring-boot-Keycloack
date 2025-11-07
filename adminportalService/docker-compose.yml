@@ -1,0 +1,76 @@
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  keycloak_db_vol:
+
+services:
+
+#  adminPortalService-app:
+#    build: .
+#    volumes:
+#      - .:/app
+#    ports:
+#      - '8081:8081'
+#    depends_on:
+#      - db
+#    environment:
+#      DATABASE_HOST: db
+#      DATABASE_PORT: 5432
+#      DATABASE_USERNAME: abd
+#      DATABASE_PASSWORD: 1234
+#      DATABASE_NAME: my_database
+#    networks:
+#      - app-network
+
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: abd
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: mycare_database
+    ports:
+      - '5432:5432'
+    networks:
+      - app-network
+
+  keycloak:
+    container_name: keycloak
+    image: quay.io/keycloak/keycloak:26.0.6
+    restart: always
+    environment:
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "false"
+      KC_LOG_LEVEL: info
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak_db:5432/key_db
+      KC_DB_USERNAME: abd
+      KC_DB_PASSWORD: 1234
+      KEYCLOAK_IMPORT: "-Dkeycloak.profile.feature.upload_scripts=enabled"
+      KEYCLOAK_LOGLEVEL: DEBUG
+    command: ["start-dev","--https-port", "8080"]
+    depends_on:
+      - keycloak_db
+    volumes:
+      - ./realm.json:/tmp/realm.json
+    ports:
+      - "2000:8080"
+    networks:
+      - app-network
+
+  keycloak_db:
+    container_name: keycloak_db
+    image: postgres:latest
+    restart: always
+    volumes:
+      - keycloak_db_vol:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: abd
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: key_db
+    networks:
+      - app-network
