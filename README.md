@@ -39,36 +39,29 @@ With **role-based access control (RBAC)**, administrators can perform privileged
 | **Containerization** | Docker 🐳 |
 
 ---
+# Admin Portal Service
 
-## ⚙️ Configuration
+## 🐳 Dockerized Components
 
-### `application.properties`
-```properties
-spring.application.name=adminportalService
-server.port=8081
+### 1. Keycloak
+### 2.PostgreSQL
 
-# Database Configuration
-spring.data.jdbc.dialect=postgresql
-spring.datasource.url=jdbc:postgresql://localhost:5432/mycare_database
-spring.datasource.username=abd
-spring.datasource.password=1234
-spring.datasource.driver-class-name=org.postgresql.Driver
+---
 
-# Flyway Migration
-spring.flyway.validate-on-migrate=true
-spring.flyway.clean-disabled=false
-spring.flyway.clean-on-validation-error=true
+# 🔒 Authentication Flow
 
-# Security (Keycloak + JWT)
-spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:2000/realms/Mycare_realm
-spring.security.oauth2.resourceserver.jwt.jwk-set-uri=http://localhost:2000/realms/Mycare_realm/protocol/openid-connect/certs
+## 1.A user logs in via Keycloak (Realm: Mycare_realm).
 
-# Keycloak Configuration
-keycloak.server-url=http://localhost:2000
-keycloak.realm=Mycare_realm
-keycloak.client-id=test_client
-keycloak.client-secret=71m6jTpFzQZzL805JPCeENflKgLlbpNn
-keycloak.admin-username=0910000000
-keycloak.admin-password=1234
+## 2.Keycloak issues a JWT access token.
+
+## 3.The token is passed with each request to the Admin Portal Service.
+
+## 4.Spring Security validates the token via the Keycloak public JWK endpoint.
+
+## 5.Access is granted or denied based on roles (ADMIN, USER, etc.).
+
+---
+⭐ "Authorization is the heartbeat of secure systems — protect it like your data depends on it."
+
 
 
